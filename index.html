@@ -1,179 +1,242 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UIET - Students Performance Portal | DevOps Enabled</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UIET Student Performance Portal</title>
+<link rel="icon" href="data:image/svg+xml,[STRIPPED]">
 <style>
-body{font-family:Arial;background:#eef2ff;margin:0;padding:15px}
-.box{max-width:1100px;margin:auto;background:white;padding:22px;border-radius:15px;box-shadow:0 0 15px #ccc;margin-bottom:15px}
-h1{text-align:center;color:#1e40af;margin:5px}
-h3{text-align:center;color:#555;margin:0}
-input,select{padding:10px;margin:5px;width:31%;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-button{padding:10px 15px;background:#1d4ed8;color:white;border:none;border-radius:8px;cursor:pointer;margin:5px}
-button.delete{background:#dc2626} button.edit{background:#f59e0b} button.restore{background:#16a34a} button.logout{background:#333;float:right} button.view{background:#7c3aed}
-#main{display:none} #loginBox{text-align:center} #loginBox input{width:80%;display:block;margin:12px auto}
-label{font-size:13px;font-weight:bold} .topbar{display:flex;justify-content:space-between}
-.card{border:2px solid #1d4ed8;border-radius:12px;padding:15px;background:#f8fafc}
-.subCard{border:1px solid #ccc;border-radius:10px;padding:12px;margin:8px 0;background:#fff}
-.bar{height:16px;background:#e5e7eb;border-radius:10px;overflow:hidden;margin:4px 0}
-.fill{height:100%;background:#16a34a}
-.badge{padding:5px 12px;border-radius:20px;color:white;font-weight:bold;display:inline-block}
-.pass{background:#16a34a} .fail{background:#dc2626} .risky{background:#f59e0b}
-.weak{background:#fee2e2;border:1px solid #dc2626;padding:8px;border-radius:8px;color:#991b1b;font-weight:bold}
-.good{background:#dcfce7;border:1px solid #16a34a;padding:8px;border-radius:8px;color:#166534;font-weight:bold}
-.devopsBox{background:#0f172a;color:white;padding:15px;border-radius:12px;text-align:center;margin-top:10px}
-.devopsStep{display:inline-block;background:#16a34a;color:white;padding:6px 12px;border-radius:20px;margin:3px;font-size:13px;font-weight:bold}
-.devopsArrow{color:#f59e0b;font-weight:bold}
-@media(max-width:700px){ input,select{width:100%} }
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{margin:0;background:#eef2f7;color:#111827}
+header{background:#0f2a44;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:19px;margin:0}
+header p{font-size:12px;margin:2px 0 0;color:#cbd5e1}
+.btn{background:#0f2a44;color:#fff;border:0;padding:9px 14px;border-radius:6px;cursor:pointer;font-weight:600}
+.btn.light{background:#fff;color:#0f2a44;border:1px solid #cbd5e1}
+.btn.red{background:#b42318}
+.btn.green{background:#067647}
+.wrap{max-width:1100px;margin:18px auto;padding:0 14px}
+.card{background:#fff;border-radius:10px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+h2{font-size:17px;margin:0 0 12px}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}
+input,select{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;background:#fff;color:#111827}
+input:focus,select:focus{outline:2px solid #0f2a44}
+input:disabled,select:disabled{background:#e2e8f0;color:#475569}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.error{color:#b42318;font-size:13px;font-weight:700;display:none;margin-top:8px}
+.success{color:#067647;font-size:13px;font-weight:700;display:none;margin-top:8px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{border:1px solid #e2e8f0;padding:8px;text-align:left}
+th{background:#0f2a44;color:#fff}
+.badge{padding:3px 8px;border-radius:20px;font-size:12px;font-weight:700}
+.pass{background:#dcfce7;color:#067647}.fail{background:#fee4e2;color:#b42318}
+.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.flex>div{flex:1;min-width:160px}
+.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px}
+.stat b{font-size:20px;display:block}
+.stat span{font-size:12px;color:#475569}
+#loginBox{max-width:420px;margin:60px auto}
+.hidden{display:none}
+canvas{width:100%;background:#fff;border:1px solid #e2e8f0;border-radius:8px}
+@media(max-width:700px){.grid,.grid2,.stat{grid-template-columns:1fr}header{flex-direction:column;align-items:flex-start;gap:10px}table{font-size:12px}}
 </style>
 </head>
 <body>
 
-<div class="box" id="loginBox">
-<h1>🎓 UIET Department</h1><h3>Students Performance Portal</h3>
-<p style="color:#666">Teachers Login Only</p>
-<p><span class="badge pass">✅ DevOps Enabled</span> <span class="badge" style="background:#0f172a">CI/CD Pipeline Active</span> <span class="badge" style="background:#7c3aed">Version 2.0 | Docker Ready</span></p>
-<input id="user" placeholder="Username">
-<input id="pass" type="password" placeholder="Password">
-<button onclick="login()" style="width:80%">Login</button>
-<div class="devopsBox">
-<b>🚀 DevOps Pipeline - UIET Project</b><br><br>
-<span class="devopsStep">1. Code Push</span> <span class="devopsArrow">➜</span>
-<span class="devopsStep">2. GitHub Actions</span> <span class="devopsArrow">➜</span>
-<span class="devopsStep">3. Build & Test</span> <span class="devopsArrow">➜</span>
-<span class="devopsStep">4. Docker Build</span> <span class="devopsArrow">➜</span>
-<span class="devopsStep" style="background:#1d4ed8">5. Auto Deploy to GitHub Pages</span><br><br>
-<span style="font-size:12px;color:#cbd5e1">Tools: Git | GitHub | GitHub Actions (CI/CD) | Docker | GitHub Pages | HTML | CSS | JavaScript</span>
-</div>
+<div id="loginBox" class="card">
+  <h2>UIET Student Performance Portal</h2>
+  <p style="font-size:13px;color:#475569">Login to continue. Admin sab branch dekh sakta hai, Teacher sirf apni branch.</p>
+  <label>Username</label><input id="loginUser" placeholder="e.g. uiet_admin">
+  <label>Password</label><input id="loginPass" type="password" placeholder="Password">
+  <p id="loginErr" class="error">Invalid username or password</p>
+  <div class="row"><button class="btn" onclick="login()">Login</button></div>
+  <p style="font-size:12px;color:#475569;margin-top:12px">Demo Login: uiet_admin / cse_teacher / bca_teacher etc. Production me Firebase / Supabase Auth use karein.</p>
 </div>
 
-<div id="main">
-<div class="box">
-<div class="topbar"><span id="welcome" style="font-weight:bold;color:#1e40af"></span><button class="logout" onclick="logout()">Logout</button></div>
-<h1>🎓 UIET - Students Performance</h1><p style="text-align:center">BTech | BCA | All Branches & Sections | 5 Subjects = 500 Marks</p>
-<p style="text-align:center"><span class="badge pass">✅ DevOps Enabled</span> <span class="badge" style="background:#0f172a">CI/CD | Docker Ready | v2.0</span></p>
+<div id="app" class="hidden">
+<header>
+  <div><h1>UIET Student Performance Portal</h1><p id="userInfo"></p></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn light" onclick="exportCSV()">Export CSV</button><button class="btn light" onclick="window.print()">Print / PDF</button><button class="btn red" onclick="logout()">Logout</button></div>
+</header>
+<div class="wrap">
+  <div class="card"><h2>Overview</h2>
+    <div class="stat">
+      <div><b id="totalStudents">0</b><span>Total Students</span></div>
+      <div><b id="avgPer">N/A</b><span>Class Average %</span></div>
+      <div><b id="topperName">N/A</b><span>Topper</span></div>
+      <div><b id="passCount">0 Pass</b><span>Pass / Fail Summary</span></div>
+    </div>
+    <h2 style="margin-top:16px">Subject-wise Average</h2>
+    <canvas id="chart" width="800" height="220"></canvas>
+  </div>
 
-<h3 style="text-align:left;color:#1e40af">1. Student Information</h3>
-<input id="name" placeholder="Student Name *">
-<input id="roll" placeholder="Roll No / University Roll No *">
-<input id="father" placeholder="Father Name">
-<input id="email" placeholder="Email ID">
-<input id="contact" placeholder="Contact Number">
-<input id="year" placeholder="Year" value="2026"><br>
-<select id="branch">
-<option>BTech - CSE</option><option>BTech - CSE (AI & ML)</option><option>BTech - CSE (Data Science)</option><option>BTech - DevOps</option><option>BTech - Information Technology</option><option>BTech - Mechanical Engineering</option><option>BTech - Electronics & Communication</option><option>BTech - Electrical Engineering</option><option>BTech - Chemical Engineering</option><option>BTech - Civil Engineering</option><option>BTech - Biotechnology</option><option>BTech - Aerospace Engineering</option><option>BTech - Robotics & Automation</option><option>BCA</option><option>BCA - AI & Data Science</option><option>BCA - Cloud Computing</option>
-</select>
-<select id="section"><option>Section A</option><option>Section B</option><option>Section C</option></select>
-<select id="semester"><option>Semester 1</option><option>Semester 2</option><option>Semester 3</option><option>Semester 4</option><option>Semester 5</option><option>Semester 6</option><option>Semester 7</option><option>Semester 8</option></select>
+  <div class="card"><h2>Add / Edit Student</h2>
+    <div class="grid">
+      <div><label>Student Name *</label><input id="sName" placeholder="e.g. Rahul Sharma"></div>
+      <div><label>Roll Number *</label><input id="sRoll" placeholder="e.g. 220101"></div>
+      <div><label>Branch *</label><select id="sBranch"></select></div>
+      <div><label>Section *</label><select id="sSection"></select></div>
+      <div><label>Semester *</label><select id="sSemester"></select></div>
+      <div><label>Subjects (Dynamic)</label><div class="row"><button class="btn light" onclick="addSubjectField()">+ Add Subject</button></div></div>
+    </div>
+    <div id="subjectsBox"></div>
+    <div class="grid2">
+      <div><label>Grand Total</label><input id="grandTotal" readonly value="N/A"></div>
+      <div><label>Percentage</label><input id="perc" readonly value="N/A"></div>
+    </div>
+    <p id="formErr" class="error"></p><p id="formOk" class="success"></p>
+    <div class="row">
+      <button class="btn green" onclick="saveStudent()">Save Student</button>
+      <button class="btn light" onclick="clearForm()">Clear</button>
+      <button class="btn light" onclick="downloadBackup()">Backup JSON</button>
+      <label class="btn light" style="cursor:pointer">Restore JSON <input type="file" id="restoreFile" accept=".json" style="display:none" onchange="restoreBackup(event)"></label>
+    </div>
+  </div>
 
-<h3 style="text-align:left;color:#1e40af;margin-top:15px">2. 5 Subjects - Each Subject 100 Marks - Total 500 Marks</h3>
-<div id="subjectsArea"></div>
-
-<div style="background:#dbeafe;padding:15px;border-radius:10px;text-align:center">
-<b style="font-size:20px">Grand Total: <span id="grandTotal" style="color:#1e40af">0</span> / 500</b> | <b>Percentage: <span id="percentShow">0</span>%</b><br><span id="predShow"></span><br><div id="weakShow" style="margin-top:8px"></div>
-</div><br>
-<button onclick="addStudent()">Save / Update Student</button>
-<button onclick="showTrash()" style="background:#6b7280">View Deleted / Restore 🗑️</button>
-<button onclick="showData()" style="background:#16a34a">View All Students</button>
-
-<div class="devopsBox">
-<b>🚀 DevOps Status: Pipeline Working | Last Build: Success ✅</b><br>
-<span style="font-size:12px;color:#cbd5e1">GitHub Actions - Auto Build, Test & Deploy | Docker Container Ready | Version 2.0</span>
+  <div class="card"><h2>Student Records</h2>
+    <div class="flex">
+      <div><label>Search by Name / Roll No.</label><input id="searchInput" placeholder="Search..." oninput="render()"></div>
+      <div><label>Filter by Result</label><select id="filterResult" onchange="render()"><option value="ALL">All</option><option value="PASS">Pass Only</option><option value="FAIL">Fail Only</option></select></div>
+      <div><label>Filter by Branch</label><select id="filterBranch" onchange="render()"><option value="ALL">All Branches</option></select></div>
+    </div>
+    <div style="overflow-x:auto"><table><thead><tr><th>Name</th><th>Roll No.</th><th>Branch / Sec / Sem</th><th>Total</th><th>%</th><th>Result</th><th>Action</th></tr></thead><tbody id="tbody"></tbody></table></div>
+    <p id="emptyMsg" style="text-align:center;padding:16px;color:#475569">No records found</p>
+  </div>
+  <p style="font-size:12px;color:#64748b;text-align:center">Frontend Demo - Production me data Firebase / Supabase / Node.js + PostgreSQL me store hoga. No external font / icon dependency.</p>
 </div>
-
-</div>
-
-<div class="box">
-<input id="search" placeholder="Search - Name, Roll, Father, Subject, Code, Branch..." style="width:98%" onkeyup="showData()">
-<select id="filterBranch" onchange="showData()" style="width:32%"><option value="">All Branches</option><option>BTech - CSE</option><option>BTech - CSE (AI & ML)</option><option>BTech - CSE (Data Science)</option><option>BTech - DevOps</option><option>BTech - Information Technology</option><option>BTech - Mechanical Engineering</option><option>BTech - Electronics & Communication</option><option>BTech - Electrical Engineering</option><option>BTech - Chemical Engineering</option><option>BTech - Civil Engineering</option><option>BTech - Biotechnology</option><option>BTech - Aerospace Engineering</option><option>BTech - Robotics & Automation</option><option>BCA</option><option>BCA - AI & Data Science</option><option>BCA - Cloud Computing</option></select>
-<select id="filterSection" onchange="showData()" style="width:32%"><option value="">All Sections</option><option>Section A</option><option>Section B</option><option>Section C</option></select>
-<select id="filterSem" onchange="showData()" style="width:32%"><option value="">All Semesters</option><option>Semester 1</option><option>Semester 2</option><option>Semester 3</option><option>Semester 4</option><option>Semester 5</option><option>Semester 6</option><option>Semester 7</option><option>Semester 8</option></select>
-<div id="list"></div>
-<p id="trashNote" style="text-align:center;color:#dc2626;display:none">Showing Deleted Students - You can Restore them</p>
-</div>
-<p style="text-align:center;color:#16a34a;font-weight:bold">✅ DevOps Enabled | CI/CD Pipeline | Docker Ready | Version 2.0 | UIET Project</p>
 </div>
 
 <script>
-let teachers={"uiet_admin":"uiet@2026","cse_teacher":"cse@101","aiml_teacher":"aiml@102","datascience_teacher":"ds@103","devops_teacher":"devops@116","it_teacher":"it@104","mech_teacher":"mech@105","ece_teacher":"ece@106","electrical_teacher":"eee@107","chem_teacher":"chem@108","civil_teacher":"civil@109","biotech_teacher":"bio@110","aero_teacher":"aero@111","robotics_teacher":"robo@112","bca_teacher":"bca@113","bca_ai_teacher":"bcaai@114","bca_cloud_teacher":"cloud@115"};
-let students=JSON.parse(localStorage.getItem("uiet_students")||"[]");
-let trash=JSON.parse(localStorage.getItem("uiet_trash")||"[]");
-let editIndex=-1;
-let subHTML="";
-for(let i=1;i<=5;i++){
-  subHTML+=`<div class="subCard"><b style="color:#1e40af;font-size:16px">Subject ${i}</b> - Total <span id="total${i}">0</span> / 100<br>
-  <input id="subject${i}" placeholder="Subject ${i} Name - e.g. DevOps, DBMS *">
-  <input id="code${i}" placeholder="Subject ${i} Code - e.g. CS-101 *">
-  <select id="stype${i}" onchange="changeType(${i})"><option value="theory">Theory Only (Theory 80)</option><option value="both">Theory + Practical (Theory 50 + Practical 30)</option></select><br>
-  <label id="theoryLabel${i}">Theory / 80</label> <input id="theory${i}" type="number" placeholder="0-80" oninput="calcAll()" style="width:18%">
-  <span id="pracSpan${i}" style="display:none"><label>Practical / 30</label> <input id="practical${i}" type="number" placeholder="0-30" oninput="calcAll()" style="width:18%"></span>
-  <label>Sessional / 10</label> <input id="sessional${i}" type="number" placeholder="0-10" oninput="calcAll()" style="width:15%">
-  <label>Attendance / 5</label> <input id="attendance${i}" type="number" placeholder="0-5" oninput="calcAll()" style="width:15%">
-  <label>Class Perf. / 5</label> <input id="cp${i}" type="number" placeholder="0-5" oninput="calcAll()" style="width:15%">
-  </div>`;
+const CONFIG = {
+  branches:["BTech - CSE","BTech - CSE (AI & ML)","BTech - CSE (Data Science)","BTech - Information Technology","BTech - Mechanical","BTech - Electronics & Communication","BTech - Electrical","BTech - Chemical","BTech - Civil","BTech - Biotechnology","BTech - Aerospace","BTech - Robotics","BCA","BCA - AI & Data Science","BCA - Cloud Computing"],
+  sections:["A","B","C"],
+  semesters:["Sem 1","Sem 2","Sem 3","Sem 4","Sem 5","Sem 6","Sem 7","Sem 8"],
+  defaultSubjects:[{name:"Subject 1",max:100},{name:"Subject 2",max:100},{name:"Subject 3",max:100},{name:"Subject 4",max:100},{name:"Subject 5",max:100}]
+};
+let subjects = JSON.parse(JSON.stringify(CONFIG.defaultSubjects));
+let students = JSON.parse(localStorage.getItem('uiet_students')||'[]');
+let editIndex = -1;
+let currentUser = JSON.parse(sessionStorage.getItem('uiet_user')||'null');
+function hash(s){let h=0;for(let i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return h.toString()}
+// --- TERI SCREENSHOT WALI SAARI LOGIN - EK HI JAGAH ---
+const USERS = [
+  {u:"uiet_admin", p:hash("uiet@2026"), role:"Admin", branch:"ALL"},
+  {u:"cse_teacher", p:hash("cse@101"), role:"Teacher", branch:"BTech - CSE"},
+  {u:"aiml_teacher", p:hash("aiml@102"), role:"Teacher", branch:"BTech - CSE (AI & ML)"},
+  {u:"datascience_teacher", p:hash("ds@103"), role:"Teacher", branch:"BTech - CSE (Data Science)"},
+  {u:"it_teacher", p:hash("it@104"), role:"Teacher", branch:"BTech - Information Technology"},
+  {u:"mech_teacher", p:hash("mech@105"), role:"Teacher", branch:"BTech - Mechanical"},
+  {u:"ece_teacher", p:hash("ece@106"), role:"Teacher", branch:"BTech - Electronics & Communication"},
+  {u:"electrical_teacher", p:hash("eee@107"), role:"Teacher", branch:"BTech - Electrical"},
+  {u:"chem_teacher", p:hash("chem@108"), role:"Teacher", branch:"BTech - Chemical"},
+  {u:"civil_teacher", p:hash("civil@109"), role:"Teacher", branch:"BTech - Civil"},
+  {u:"biotech_teacher", p:hash("bio@110"), role:"Teacher", branch:"BTech - Biotechnology"},
+  {u:"aero_teacher", p:hash("aero@111"), role:"Teacher", branch:"BTech - Aerospace"},
+  {u:"robotics_teacher", p:hash("robo@112"), role:"Teacher", branch:"BTech - Robotics"},
+  {u:"bca_teacher", p:hash("bca@113"), role:"Teacher", branch:"BCA"},
+  {u:"bca_ai_teacher", p:hash("bcaai@114"), role:"Teacher", branch:"BCA - AI & Data Science"},
+  {u:"bca_cloud_teacher", p:hash("cloud@115"), role:"Teacher", branch:"BCA - Cloud Computing"},
+];
+function fillSelects(){
+  sBranch.innerHTML = CONFIG.branches.map(b=>`<option>${b}</option>`).join('');
+  sSection.innerHTML = CONFIG.sections.map(b=>`<option>${b}</option>`).join('');
+  sSemester.innerHTML = CONFIG.semesters.map(b=>`<option>${b}</option>`).join('');
+  filterBranch.innerHTML = `<option value="ALL">All Branches</option>`+CONFIG.branches.map(b=>`<option>${b}</option>`).join('');
 }
-document.getElementById("subjectsArea").innerHTML=subHTML;
-function login(){ let u=document.getElementById("user").value.trim(), p=document.getElementById("pass").value.trim(); if(teachers[u]&&teachers[u]==p){ localStorage.setItem("uiet_login",u); document.getElementById("loginBox").style.display="none"; document.getElementById("main").style.display="block"; document.getElementById("welcome").innerText="Welcome, "+u; showData(); } else alert("Wrong Username or Password! Only Teachers can login."); }
-function logout(){ localStorage.removeItem("uiet_login"); location.reload(); }
-if(localStorage.getItem("uiet_login")){ document.getElementById("loginBox").style.display="none"; document.getElementById("main").style.display="block"; document.getElementById("welcome").innerText="Welcome, "+localStorage.getItem("uiet_login"); }
-function changeType(i){ let t=document.getElementById("stype"+i).value; if(t=="theory"){ document.getElementById("theoryLabel"+i).innerText="Theory / 80"; document.getElementById("theory"+i).placeholder="0-80"; document.getElementById("pracSpan"+i).style.display="none"; document.getElementById("practical"+i).value=""; } else { document.getElementById("theoryLabel"+i).innerText="Theory / 50"; document.getElementById("theory"+i).placeholder="0-50"; document.getElementById("pracSpan"+i).style.display="inline"; } calcAll(); }
-function getGrade(perc){ if(perc>=90) return "A+"; if(perc>=80) return "A"; if(perc>=70) return "B+"; if(perc>=60) return "B"; if(perc>=50) return "C"; if(perc>=40) return "D"; return "F"; }
-function getStatus(perc){ if(perc>=40) return {t:"PASS",c:"pass"}; if(perc>=33) return {t:"RISKY - Need Improvement",c:"risky"}; return {t:"FAIL - At Risk",c:"fail"}; }
-function calcAll(){
-  let grand=0, weak=[];
-  for(let i=1;i<=5;i++){
-    let th=Number(document.getElementById("theory"+i).value||0), pr=Number(document.getElementById("practical"+i).value||0), se=Number(document.getElementById("sessional"+i).value||0), at=Number(document.getElementById("attendance"+i).value||0), cp=Number(document.getElementById("cp"+i).value||0);
-    let total=th+pr+se+at+cp; document.getElementById("total"+i).innerText=total; grand+=total;
-    let sname=document.getElementById("subject"+i).value||("Subject "+i);
-    if(total>0 && total<40) weak.push(sname+" ("+total+"/100)");
+function renderSubjects(){
+  subjectsBox.innerHTML = subjects.map((s,i)=>`
+  <div class="grid2" style="margin-top:8px">
+    <div><label>Subject ${i+1} Name</label><input value="${s.name}" oninput="subjects[${i}].name=this.value"></div>
+    <div><label>Marks (Max ${s.max})</label><input type="number" id="mark_${i}" placeholder="0 - ${s.max}" oninput="calcTotal()" value="${s.marks||''}"> <button class="btn light" style="margin-top:6px" onclick="removeSubject(${i})">Remove Subject</button></div>
+  </div>`).join('');
+  calcTotal();
+}
+function addSubjectField(){subjects.push({name:`Subject ${subjects.length+1}`,max:100,marks:''});renderSubjects();}
+function removeSubject(i){if(subjects.length<=1){alert("At least 1 subject required");return}subjects.splice(i,1);renderSubjects();}
+function calcTotal(){
+  let total=0,maxTotal=0,filled=false;
+  subjects.forEach((s,i)=>{let v=document.getElementById('mark_'+i)?.value; if(v!==''&&v!==null&&v!==undefined){filled=true;total+=Number(v)} maxTotal+=s.max; subjects[i].marks=v;});
+  if(!filled){grandTotal.value="N/A";perc.value="N/A";return}
+  grandTotal.value=total+" / "+maxTotal; perc.value=((total/maxTotal)*100).toFixed(2)+"%";
+}
+function showErr(msg){formErr.style.display='block';formErr.textContent=msg;formOk.style.display='none'}
+function showOk(msg){formOk.style.display='block';formOk.textContent=msg;formErr.style.display='none'}
+function saveStudent(){
+  let name=sName.value.trim(), roll=sRoll.value.trim();
+  if(!name||!roll){showErr("Student Name and Roll Number are required.");return}
+  for(let i=0;i<subjects.length;i++){
+    let v=document.getElementById('mark_'+i).value;
+    if(v===''||v===null){showErr(`Marks for ${subjects[i].name} is required.`);return}
+    v=Number(v);
+    if(isNaN(v)||v<0){showErr(`${subjects[i].name} me negative marks allowed nahi hai.`);return}
+    if(v>subjects[i].max){showErr(`${subjects[i].name} me marks ${subjects[i].max} se zyada nahi ho sakte. Value jyada hai.`);return}
   }
-  let perc=Math.round(grand/5);
-  document.getElementById("grandTotal").innerText=grand;
-  document.getElementById("percentShow").innerText=perc;
-  let s=getStatus(perc);
-  document.getElementById("predShow").innerHTML=`<span class="badge ${s.c}">${s.t} | Grade: ${getGrade(perc)}</span>`;
-  if(weak.length>0) document.getElementById("weakShow").innerHTML=`<div class="weak">⚠️ Weak Subjects - Low Marks: ${weak.join(", ")} - Need More Focus!</div>`;
-  else if(grand>0) document.getElementById("weakShow").innerHTML=`<div class="good">✅ All Subjects Good - No Weak Subject!</div>`;
-  else document.getElementById("weakShow").innerHTML="";
-  return {grand,perc,weak};
+  let sem=sSemester.value;
+  let dup = students.findIndex((st,idx)=>st.roll===roll && st.semester===sem && idx!==editIndex);
+  if(dup!==-1){ if(!confirm("Ye Roll No. + Semester ka record pehle se hai. Kya aap ise Update karna chahte ho?")) return; editIndex=dup; }
+  let total=subjects.reduce((a,s)=>a+Number(s.marks||0),0);
+  let maxTotal=subjects.reduce((a,s)=>a+s.max,0);
+  let percent=(total/maxTotal*100).toFixed(2);
+  let obj={name,roll,branch:sBranch.value,section:sSection.value,semester:sem,subjects:JSON.parse(JSON.stringify(subjects)),total,maxTotal,percent,result:percent>=40?"PASS":"FAIL",updatedAt:Date.now()};
+  if(editIndex>=0) students[editIndex]=obj; else students.push(obj);
+  localStorage.setItem('uiet_students',JSON.stringify(students));
+  showOk(editIndex>=0?"Record updated successfully.":"Record saved successfully.");
+  clearForm(); render();
 }
-function addStudent(){
-  let n=document.getElementById("name").value, r=document.getElementById("roll").value;
-  if(!n||!r){ alert("Please fill Student Name and Roll No!"); return; }
-  let subs=[];
-  for(let i=1;i<=5;i++){
-    let sname=document.getElementById("subject"+i).value;
-    if(!sname){ alert("Please fill Subject "+i+" Name!"); return; }
-    let th=Number(document.getElementById("theory"+i).value||0), pr=Number(document.getElementById("practical"+i).value||0), se=Number(document.getElementById("sessional"+i).value||0), at=Number(document.getElementById("attendance"+i).value||0), cp=Number(document.getElementById("cp"+i).value||0);
-    subs.push({name:sname,code:document.getElementById("code"+i).value,stype:document.getElementById("stype"+i).value,theory:th,practical:pr,sessional:se,attendance:at,cp:cp,total:th+pr+se+at+cp});
-  }
-  let res=calcAll();
-  let data={name:n,roll:r,father:document.getElementById("father").value,email:document.getElementById("email").value,contact:document.getElementById("contact").value,branch:document.getElementById("branch").value,section:document.getElementById("section").value,sem:document.getElementById("semester").value,year:document.getElementById("year").value,subjects:subs,grand:res.grand,perc:res.perc};
-  if(editIndex==-1) students.push(data); else { students[editIndex]=data; editIndex=-1; }
-  localStorage.setItem("uiet_students",JSON.stringify(students));
-  document.getElementById("name").value=""; document.getElementById("roll").value=""; document.getElementById("father").value=""; document.getElementById("email").value=""; document.getElementById("contact").value="";
-  for(let i=1;i<=5;i++){ ["subject","code","theory","practical","sessional","attendance","cp"].forEach(f=>document.getElementById(f+i).value=""); document.getElementById("stype"+i).value="theory"; changeType(i); }
-  calcAll(); showData(); alert("Saved Successfully! Total: "+res.grand+" / 500");
+function clearForm(){sName.value='';sRoll.value='';subjects=JSON.parse(JSON.stringify(CONFIG.defaultSubjects));editIndex=-1;renderSubjects();grandTotal.value="N/A";perc.value="N/A";formErr.style.display='none';formOk.style.display='none';}
+function editStudent(i){let st=students[i];editIndex=i;sName.value=st.name;sRoll.value=st.roll;sBranch.value=st.branch;sSection.value=st.section;sSemester.value=st.semester;subjects=JSON.parse(JSON.stringify(st.subjects));renderSubjects();window.scrollTo({top:0,behavior:'smooth'});}
+function deleteStudent(i){
+  if(currentUser.role!=="Admin"){alert("Only Admin can delete records.");return}
+  if(!confirm("Kya aap is student ka record delete karna chahte ho?")) return;
+  students.splice(i,1);localStorage.setItem('uiet_students',JSON.stringify(students));render();
 }
-function studentCard(st,i,isTrash){
-  let s=getStatus(st.perc), g=getGrade(st.perc);
-  let weak=st.subjects.filter(x=>x.total<40).map(x=>x.name+" ("+x.total+"/100)").join(", ");
-  let subsHTML="";
-  st.subjects.forEach(sub=>{
-    let maxTh=sub.stype=="theory"?80:50;
-    let color=sub.total>=40?"#16a34a":sub.total>=33?"#f59e0b":"#dc2626";
-    subsHTML+=`<div style="border:1px solid #ddd;padding:8px;border-radius:8px;margin:4px 0"><b>${sub.name} (${sub.code})</b> - ${sub.stype=="theory"?"Theory Only":"Theory + Practical"} - <b style="color:${color}">${sub.total} / 100</b><br>Theory: ${sub.theory}/${maxTh} <div class="bar"><div class="fill" style="width:${sub.theory/maxTh*100}%"></div></div>${sub.stype!="theory"?`Practical: ${sub.practical}/30 <div class="bar"><div class="fill" style="width:${sub.practical/30*100}%;background:#7c3aed"></div></div>`:""}Sessional: ${sub.sessional}/10 | Attendance: ${sub.attendance}/5 | Class Perf.: ${sub.cp}/5</div>`;
-  });
-  let btns = isTrash ? `<button class="restore" onclick="restoreStudent(${i})">Restore</button><button class="delete" onclick="permanentDelete(${i})">Delete Forever</button>` : `<button class="view" onclick="editStudent(${i})">Edit / Rename</button><button class="delete" onclick="deleteStudent(${i})">Delete</button>`;
-  return `<div class="card"><b style="font-size:18px">${st.name}</b> | Roll: ${st.roll} | ${st.branch} | ${st.section} | ${st.sem} | ${st.year}<br><span style="font-size:12px;color:#555">Father: ${st.father||"-"} | Email: ${st.email||"-"} | Contact: ${st.contact||"-"}</span><br><br><b>Grand Total: ${st.grand} / 500</b> | Percentage: <b>${st.perc}%</b> | Grade: <b>${g}</b> | <span class="badge ${s.c}">${s.t}</span><br><br>${weak?`<div class="weak">⚠️ Weak Subjects: ${weak} - Need More Focus!</div>`:`<div class="good">✅ All Subjects Good!</div>`}<br><b>Performance Chart - 5 Subjects:</b>${subsHTML}<div style="margin-top:10px">${btns}</div></div><br>`;
+function render(){
+  let q=searchInput.value.toLowerCase(), f=filterResult.value, fb=filterBranch.value;
+  let list=students.filter(s=>(currentUser.role==="Admin" || s.branch===currentUser.branch) && (s.name.toLowerCase().includes(q)||s.roll.toLowerCase().includes(q)) && (f==="ALL"||s.result===f) && (fb==="ALL"||s.branch===fb));
+  tbody.innerHTML=list.map((s)=>{
+    let realIdx=students.indexOf(s);
+    return `<tr><td>${s.name}</td><td>${s.roll}</td><td>${s.branch} / ${s.section} / ${s.semester}</td><td>${s.total} / ${s.maxTotal}</td><td>${s.percent}%</td><td><span class="badge ${s.result==='PASS'?'pass':'fail'}">${s.result}</span></td><td><button class="btn light" onclick="editStudent(${realIdx})">Edit</button> <button class="btn red" onclick="deleteStudent(${realIdx})">Delete</button></td></tr>`
+  }).join('');
+  emptyMsg.style.display=list.length?"none":"block";
+  let visible=students.filter(s=>currentUser.role==="Admin"||s.branch===currentUser.branch);
+  totalStudents.textContent=visible.length;
+  if(visible.length){let avg=visible.reduce((a,s)=>a+Number(s.percent),0)/visible.length;avgPer.textContent=avg.toFixed(2)+"%";let top=visible.reduce((a,b)=>Number(b.percent)>Number(a.percent)?b:a);topperName.textContent=top.name+" ("+top.percent+"%)";let p=visible.filter(s=>s.result==="PASS").length;passCount.textContent=p+" Pass / "+(visible.length-p)+" Fail";}
+  else{avgPer.textContent="N/A";topperName.textContent="N/A";passCount.textContent="0 Pass"}
+  drawChart(visible);
 }
-function showData(){ document.getElementById("trashNote").style.display="none"; let q=document.getElementById("search").value.toLowerCase(), fb=document.getElementById("filterBranch").value, fs=document.getElementById("filterSection").value, fsem=document.getElementById("filterSem").value; let html=""; students.forEach((st,i)=>{ let all=(st.name+" "+st.roll+" "+(st.father||"")+" "+st.subjects.map(s=>s.name+" "+s.code).join(" ")+" "+st.branch+" "+st.section+" "+st.sem).toLowerCase(); if(all.includes(q)&&(fb==""||st.branch==fb)&&(fs==""||st.section==fs)&&(fsem==""||st.sem==fsem)) html+=studentCard(st,i,false); }); document.getElementById("list").innerHTML=html||"<p style='text-align:center'>No Students Found. Add a Student Above.</p>"; }
-function deleteStudent(i){ if(confirm("Delete? You can Restore later.")){ trash.push(students[i]); students.splice(i,1); localStorage.setItem("uiet_students",JSON.stringify(students)); localStorage.setItem("uiet_trash",JSON.stringify(trash)); showData(); } }
-function showTrash(){ document.getElementById("trashNote").style.display="block"; let html=""; trash.forEach((st,i)=>html+=studentCard(st,i,true)); document.getElementById("list").innerHTML=html||"<p style='text-align:center'>Trash is Empty</p>"; }
-function restoreStudent(i){ students.push(trash[i]); trash.splice(i,1); localStorage.setItem("uiet_students",JSON.stringify(students)); localStorage.setItem("uiet_trash",JSON.stringify(trash)); showTrash(); alert("Restored!"); }
-function permanentDelete(i){ if(confirm("Delete Forever?")){ trash.splice(i,1); localStorage.setItem("uiet_trash",JSON.stringify(trash)); showTrash(); } }
-function editStudent(i){ let st=students[i]; document.getElementById("name").value=st.name; document.getElementById("roll").value=st.roll; document.getElementById("father").value=st.father||""; document.getElementById("email").value=st.email||""; document.getElementById("contact").value=st.contact||""; document.getElementById("branch").value=st.branch; document.getElementById("section").value=st.section; document.getElementById("semester").value=st.sem; document.getElementById("year").value=st.year; st.subjects.forEach((sub,idx)=>{ let j=idx+1; document.getElementById("subject"+j).value=sub.name; document.getElementById("code"+j).value=sub.code; document.getElementById("stype"+j).value=sub.stype; document.getElementById("theory"+j).value=sub.theory; document.getElementById("practical"+j).value=sub.practical; document.getElementById("sessional"+j).value=sub.sessional; document.getElementById("attendance"+j).value=sub.attendance; document.getElementById("cp"+j).value=sub.cp; changeType(j); }); editIndex=i; calcAll(); window.scrollTo(0,0); alert("Now Edit / Rename and press Save, it will Update!"); }
-showData();
+function drawChart(visible){
+  let ctx=chart.getContext('2d');ctx.clearRect(0,0,800,220);
+  if(!visible.length){ctx.fillStyle="#475569";ctx.font="14px Arial";ctx.fillText("No data for chart",20,30);return}
+  let labels=CONFIG.defaultSubjects.map(s=>s.name);let avgs=labels.map((_,i)=>{let vals=visible.map(st=>Number(st.subjects[i]?.marks||0));return vals.reduce((a,b)=>a+b,0)/vals.length});
+  let maxV=Math.max(...avgs,100);
+  avgs.forEach((v,i)=>{let h=(v/maxV)*150;ctx.fillStyle="#0f2a44";ctx.fillRect(40+i*140,180-h,60,h);ctx.fillStyle="#111827";ctx.font="12px Arial";ctx.fillText(v.toFixed(1),40+i*140,170-h);ctx.fillText(labels[i],40+i*140,200);});
+}
+function exportCSV(){
+  let visible=students.filter(s=>currentUser.role==="Admin"||s.branch===currentUser.branch);
+  if(!visible.length){alert("No records found");return}
+  let csv="Name,Roll,Branch,Section,Semester,Total,Max,Percent,Result\n"+visible.map(s=>`${s.name},${s.roll},${s.branch},${s.section},${s.semester},${s.total},${s.maxTotal},${s.percent},${s.result}`).join("\n");
+  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download="uiet-students.csv";a.click();
+}
+function downloadBackup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(students,null,2)],{type:'application/json'}));a.download="uiet-backup.json";a.click();}
+function restoreBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;if(!confirm("Backup restore karne se current data replace ho jayega. Continue?"))return;students=d;localStorage.setItem('uiet_students',JSON.stringify(students));render();alert("Backup restored.");}catch{alert("Invalid backup file.")}};r.readAsText(f);}
+function login(){
+  let u=loginUser.value.trim(),p=loginPass.value.trim();
+  let found=USERS.find(x=>x.u===u&&x.p===hash(p));
+  if(!found){loginErr.style.display='block';return}
+  currentUser={username:u,role:found.role,branch:found.branch};sessionStorage.setItem('uiet_user',JSON.stringify(currentUser));showApp();
+}
+function showApp(){
+  loginBox.classList.add('hidden');app.classList.remove('hidden');
+  userInfo.textContent=`Logged in as ${currentUser.username} (${currentUser.role}) - ${currentUser.branch}`;
+  fillSelects();
+  if(currentUser.role==="Teacher"){sBranch.value=currentUser.branch;sBranch.disabled=true;filterBranch.value=currentUser.branch;filterBranch.disabled=true;}
+  renderSubjects();render();
+}
+function logout(){sessionStorage.removeItem('uiet_user');currentUser=null;app.classList.add('hidden');loginBox.classList.remove('hidden');loginUser.value='';loginPass.value='';}
+if(currentUser) showApp(); else {fillSelects();renderSubjects();}
 </script>
 </body>
 </html>
