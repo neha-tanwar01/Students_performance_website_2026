@@ -14,12 +14,14 @@ button.delete{background:#dc2626} button.edit{background:#f59e0b} button.restore
 #main{display:none} #loginBox{text-align:center} #loginBox input{width:80%;display:block;margin:12px auto}
 label{font-size:13px;font-weight:bold} .topbar{display:flex;justify-content:space-between}
 .card{border:2px solid #1d4ed8;border-radius:12px;padding:15px;background:#f8fafc}
-.bar{height:18px;background:#e5e7eb;border-radius:10px;overflow:hidden;margin:4px 0}
+.subCard{border:1px solid #ccc;border-radius:10px;padding:12px;margin:8px 0;background:#fff}
+.bar{height:16px;background:#e5e7eb;border-radius:10px;overflow:hidden;margin:4px 0}
 .fill{height:100%;background:#16a34a}
 .badge{padding:5px 12px;border-radius:20px;color:white;font-weight:bold;display:inline-block}
 .pass{background:#16a34a} .fail{background:#dc2626} .risky{background:#f59e0b}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:700px){ input,select{width:100%} .grid{grid-template-columns:1fr} }
+.weak{background:#fee2e2;border:1px solid #dc2626;padding:8px;border-radius:8px;color:#991b1b;font-weight:bold}
+.good{background:#dcfce7;border:1px solid #16a34a;padding:8px;border-radius:8px;color:#166534;font-weight:bold}
+@media(max-width:700px){ input,select{width:100%} }
 </style>
 </head>
 <body>
@@ -35,7 +37,7 @@ label{font-size:13px;font-weight:bold} .topbar{display:flex;justify-content:spac
 <div id="main">
 <div class="box">
 <div class="topbar"><span id="welcome" style="font-weight:bold;color:#1e40af"></span><button class="logout" onclick="logout()">Logout</button></div>
-<h1>🎓 UIET - Students Performance</h1><p style="text-align:center">BTech | BCA | All Branches & Sections</p>
+<h1>🎓 UIET - Students Performance</h1><p style="text-align:center">BTech | BCA | All Branches & Sections | 5 Subjects = 500 Marks</p>
 
 <h3 style="text-align:left;color:#1e40af">1. Student Information</h3>
 <input id="name" placeholder="Student Name *">
@@ -44,46 +46,18 @@ label{font-size:13px;font-weight:bold} .topbar{display:flex;justify-content:spac
 <input id="email" placeholder="Email ID">
 <input id="contact" placeholder="Contact Number">
 <input id="year" placeholder="Year" value="2026"><br>
-
-<label>Branch</label><br>
 <select id="branch">
-<option>BTech - CSE</option>
-<option>BTech - CSE (AI & ML)</option>
-<option>BTech - CSE (Data Science)</option>
-<option>BTech - Information Technology</option>
-<option>BTech - Mechanical Engineering</option>
-<option>BTech - Electronics & Communication</option>
-<option>BTech - Electrical Engineering</option>
-<option>BTech - Chemical Engineering</option>
-<option>BTech - Civil Engineering</option>
-<option>BTech - Biotechnology</option>
-<option>BTech - Aerospace Engineering</option>
-<option>BTech - Robotics & Automation</option>
-<option>BCA</option>
-<option>BCA - AI & Data Science</option>
-<option>BCA - Cloud Computing</option>
+<option>BTech - CSE</option><option>BTech - CSE (AI & ML)</option><option>BTech - CSE (Data Science)</option><option>BTech - Information Technology</option><option>BTech - Mechanical Engineering</option><option>BTech - Electronics & Communication</option><option>BTech - Electrical Engineering</option><option>BTech - Chemical Engineering</option><option>BTech - Civil Engineering</option><option>BTech - Biotechnology</option><option>BTech - Aerospace Engineering</option><option>BTech - Robotics & Automation</option><option>BCA</option><option>BCA - AI & Data Science</option><option>BCA - Cloud Computing</option>
 </select>
 <select id="section"><option>Section A</option><option>Section B</option><option>Section C</option></select>
 <select id="semester"><option>Semester 1</option><option>Semester 2</option><option>Semester 3</option><option>Semester 4</option><option>Semester 5</option><option>Semester 6</option><option>Semester 7</option><option>Semester 8</option></select>
 
-<h3 style="text-align:left;color:#1e40af;margin-top:15px">2. Subject Information - Enter Yourself</h3>
-<input id="subject" placeholder="Subject Name - e.g. DBMS *">
-<input id="code" placeholder="Subject Code - e.g. CS-101 *">
-<select id="stype" onchange="changeType()">
-<option value="theory">Theory Only Subject (Theory 80)</option>
-<option value="both">Theory + Practical Subject (Theory 50 + Practical 30)</option>
-</select><br>
+<h3 style="text-align:left;color:#1e40af;margin-top:15px">2. 5 Subjects - Each Subject 100 Marks - Total 500 Marks</h3>
+<div id="subjectsArea"></div>
 
-<h3 style="text-align:left;color:#1e40af">3. Marks - Total 100</h3>
-<div class="grid">
-<div><label id="theoryLabel">Theory Marks / 80</label><br><input id="theory" type="number" placeholder="0 - 80" oninput="calcTotal()" style="width:90%"></div>
-<div id="pracDiv" style="display:none"><label>Practical Marks / 30</label><br><input id="practical" type="number" placeholder="0 - 30" oninput="calcTotal()" style="width:90%"></div>
-<div><label>Sessional Marks / 10</label><br><input id="sessional" type="number" placeholder="0 - 10" oninput="calcTotal()" style="width:90%"></div>
-<div><label>Attendance Marks / 5</label><br><input id="attendance" type="number" placeholder="0 - 5" oninput="calcTotal()" style="width:90%"></div>
-<div><label>Class Performance Marks / 5</label><br><input id="cp" type="number" placeholder="0 - 5" oninput="calcTotal()" style="width:90%"></div>
-<div style="background:#dbeafe;padding:10px;border-radius:10px"><b>Total Marks: <span id="totalShow" style="font-size:22px;color:#1e40af">0</span> / 100</b><br><span id="predShow"></span></div>
-</div>
-<br>
+<div style="background:#dbeafe;padding:15px;border-radius:10px;text-align:center">
+<b style="font-size:20px">Grand Total: <span id="grandTotal" style="color:#1e40af">0</span> / 500</b> | <b>Percentage: <span id="percentShow">0</span>%</b><br><span id="predShow"></span><br><div id="weakShow" style="margin-top:8px"></div>
+</div><br>
 <button onclick="addStudent()">Save / Update Student</button>
 <button onclick="showTrash()" style="background:#6b7280">View Deleted / Restore 🗑️</button>
 <button onclick="showData()" style="background:#16a34a">View All Students</button>
@@ -91,24 +65,7 @@ label{font-size:13px;font-weight:bold} .topbar{display:flex;justify-content:spac
 
 <div class="box">
 <input id="search" placeholder="Search - Name, Roll, Father, Subject, Code, Branch..." style="width:98%" onkeyup="showData()">
-<select id="filterBranch" onchange="showData()" style="width:32%">
-<option value="">All Branches</option>
-<option>BTech - CSE</option>
-<option>BTech - CSE (AI & ML)</option>
-<option>BTech - CSE (Data Science)</option>
-<option>BTech - Information Technology</option>
-<option>BTech - Mechanical Engineering</option>
-<option>BTech - Electronics & Communication</option>
-<option>BTech - Electrical Engineering</option>
-<option>BTech - Chemical Engineering</option>
-<option>BTech - Civil Engineering</option>
-<option>BTech - Biotechnology</option>
-<option>BTech - Aerospace Engineering</option>
-<option>BTech - Robotics & Automation</option>
-<option>BCA</option>
-<option>BCA - AI & Data Science</option>
-<option>BCA - Cloud Computing</option>
-</select>
+<select id="filterBranch" onchange="showData()" style="width:32%"><option value="">All Branches</option><option>BTech - CSE</option><option>BTech - CSE (AI & ML)</option><option>BTech - CSE (Data Science)</option><option>BTech - Information Technology</option><option>BTech - Mechanical Engineering</option><option>BTech - Electronics & Communication</option><option>BTech - Electrical Engineering</option><option>BTech - Chemical Engineering</option><option>BTech - Civil Engineering</option><option>BTech - Biotechnology</option><option>BTech - Aerospace Engineering</option><option>BTech - Robotics & Automation</option><option>BCA</option><option>BCA - AI & Data Science</option><option>BCA - Cloud Computing</option></select>
 <select id="filterSection" onchange="showData()" style="width:32%"><option value="">All Sections</option><option>Section A</option><option>Section B</option><option>Section C</option></select>
 <select id="filterSem" onchange="showData()" style="width:32%"><option value="">All Semesters</option><option>Semester 1</option><option>Semester 2</option><option>Semester 3</option><option>Semester 4</option><option>Semester 5</option><option>Semester 6</option><option>Semester 7</option><option>Semester 8</option></select>
 <div id="list"></div>
@@ -117,42 +74,93 @@ label{font-size:13px;font-weight:bold} .topbar{display:flex;justify-content:spac
 </div>
 
 <script>
-let teachers={
-"uiet_admin":"uiet@2026",
-"cse_teacher":"cse@101",
-"aiml_teacher":"aiml@102",
-"datascience_teacher":"ds@103",
-"it_teacher":"it@104",
-"mech_teacher":"mech@105",
-"ece_teacher":"ece@106",
-"electrical_teacher":"eee@107",
-"chem_teacher":"chem@108",
-"civil_teacher":"civil@109",
-"biotech_teacher":"bio@110",
-"aero_teacher":"aero@111",
-"robotics_teacher":"robo@112",
-"bca_teacher":"bca@113",
-"bca_ai_teacher":"bcaai@114",
-"bca_cloud_teacher":"cloud@115"
-};
+let teachers={"uiet_admin":"uiet@2026","cse_teacher":"cse@101","aiml_teacher":"aiml@102","datascience_teacher":"ds@103","it_teacher":"it@104","mech_teacher":"mech@105","ece_teacher":"ece@106","electrical_teacher":"eee@107","chem_teacher":"chem@108","civil_teacher":"civil@109","biotech_teacher":"bio@110","aero_teacher":"aero@111","robotics_teacher":"robo@112","bca_teacher":"bca@113","bca_ai_teacher":"bcaai@114","bca_cloud_teacher":"cloud@115"};
 let students=JSON.parse(localStorage.getItem("uiet_students")||"[]");
 let trash=JSON.parse(localStorage.getItem("uiet_trash")||"[]");
 let editIndex=-1;
+
+// CREATE 5 SUBJECT BOXES
+let subHTML="";
+for(let i=1;i<=5;i++){
+  subHTML+=`<div class="subCard"><b style="color:#1e40af;font-size:16px">Subject ${i}</b> - Total <span id="total${i}">0</span> / 100<br>
+  <input id="subject${i}" placeholder="Subject ${i} Name - e.g. DBMS *">
+  <input id="code${i}" placeholder="Subject ${i} Code - e.g. CS-101 *">
+  <select id="stype${i}" onchange="changeType(${i})"><option value="theory">Theory Only (Theory 80)</option><option value="both">Theory + Practical (Theory 50 + Practical 30)</option></select><br>
+  <label id="theoryLabel${i}">Theory / 80</label> <input id="theory${i}" type="number" placeholder="0-80" oninput="calcAll()" style="width:18%">
+  <span id="pracSpan${i}" style="display:none"><label>Practical / 30</label> <input id="practical${i}" type="number" placeholder="0-30" oninput="calcAll()" style="width:18%"></span>
+  <label>Sessional / 10</label> <input id="sessional${i}" type="number" placeholder="0-10" oninput="calcAll()" style="width:15%">
+  <label>Attendance / 5</label> <input id="attendance${i}" type="number" placeholder="0-5" oninput="calcAll()" style="width:15%">
+  <label>Class Perf. / 5</label> <input id="cp${i}" type="number" placeholder="0-5" oninput="calcAll()" style="width:15%">
+  </div>`;
+}
+document.getElementById("subjectsArea").innerHTML=subHTML;
+
 function login(){ let u=document.getElementById("user").value.trim(), p=document.getElementById("pass").value.trim(); if(teachers[u]&&teachers[u]==p){ localStorage.setItem("uiet_login",u); document.getElementById("loginBox").style.display="none"; document.getElementById("main").style.display="block"; document.getElementById("welcome").innerText="Welcome, "+u; showData(); } else alert("Wrong Username or Password! Only Teachers can login."); }
 function logout(){ localStorage.removeItem("uiet_login"); location.reload(); }
 if(localStorage.getItem("uiet_login")){ document.getElementById("loginBox").style.display="none"; document.getElementById("main").style.display="block"; document.getElementById("welcome").innerText="Welcome, "+localStorage.getItem("uiet_login"); }
-function changeType(){ let t=document.getElementById("stype").value; if(t=="theory"){ document.getElementById("theoryLabel").innerText="Theory Marks / 80"; document.getElementById("theory").placeholder="0 - 80"; document.getElementById("pracDiv").style.display="none"; document.getElementById("practical").value=""; } else { document.getElementById("theoryLabel").innerText="Theory Marks / 50"; document.getElementById("theory").placeholder="0 - 50"; document.getElementById("pracDiv").style.display="block"; } calcTotal(); }
-function getGrade(total){ if(total>=90) return "A+"; if(total>=80) return "A"; if(total>=70) return "B+"; if(total>=60) return "B"; if(total>=50) return "C"; if(total>=40) return "D"; return "F"; }
-function getStatus(total){ if(total>=40) return {t:"PASS",c:"pass"}; if(total>=33) return {t:"RISKY - Need Improvement",c:"risky"}; return {t:"FAIL - At Risk",c:"fail"}; }
-function calcTotal(){ let th=Number(document.getElementById("theory").value||0), pr=Number(document.getElementById("practical").value||0), se=Number(document.getElementById("sessional").value||0), at=Number(document.getElementById("attendance").value||0), cp=Number(document.getElementById("cp").value||0); let total=th+pr+se+at+cp; document.getElementById("totalShow").innerText=total; let s=getStatus(total); document.getElementById("predShow").innerHTML=`<span class="badge ${s.c}">${s.t} | Grade: ${getGrade(total)}</span>`; return total; }
-function addStudent(){ let n=document.getElementById("name").value, r=document.getElementById("roll").value, s=document.getElementById("subject").value, c=document.getElementById("code").value; if(!n||!r||!s||!c){ alert("Please fill Student Name, Roll, Subject Name and Code!"); return; } let total=calcTotal(); let data={name:n,roll:r,father:document.getElementById("father").value,email:document.getElementById("email").value,contact:document.getElementById("contact").value,branch:document.getElementById("branch").value,section:document.getElementById("section").value,sem:document.getElementById("semester").value,year:document.getElementById("year").value,subject:s,code:c,stype:document.getElementById("stype").value,theory:document.getElementById("theory").value||0,practical:document.getElementById("practical").value||0,sessional:document.getElementById("sessional").value||0,attendance:document.getElementById("attendance").value||0,cp:document.getElementById("cp").value||0,total:total}; if(editIndex==-1) students.push(data); else { students[editIndex]=data; editIndex=-1; } localStorage.setItem("uiet_students",JSON.stringify(students)); ["name","roll","father","email","contact","subject","code","theory","practical","sessional","attendance","cp"].forEach(id=>document.getElementById(id).value=""); document.getElementById("totalShow").innerText="0"; document.getElementById("predShow").innerHTML=""; showData(); alert("Saved Successfully!"); }
-function studentCard(st,i,isTrash){ let s=getStatus(st.total), g=getGrade(st.total); let maxTh = st.stype=="theory"?80:50; let btns = isTrash ? `<button class="restore" onclick="restoreStudent(${i})">Restore</button><button class="delete" onclick="permanentDelete(${i})">Delete Forever</button>` : `<button class="view" onclick="editStudent(${i})">Edit / Rename</button><button class="delete" onclick="deleteStudent(${i})">Delete</button>`; return `<div class="card"><b style="font-size:18px">${st.name}</b> | Roll: ${st.roll} | ${st.branch} | ${st.section} | ${st.sem} | ${st.year}<br><span style="font-size:12px;color:#555">Father: ${st.father||"-"} | Email: ${st.email||"-"} | Contact: ${st.contact||"-"}</span><br><br><b>Subject:</b> ${st.subject} (${st.code}) - ${st.stype=="theory"?"Theory Only":"Theory + Practical"}<br><b>Total: ${st.total} / 100</b> | Grade: <b>${g}</b> | <span class="badge ${s.c}">${s.t}</span><br><br><b>Performance Chart:</b><br>Theory: ${st.theory}/${maxTh} <div class="bar"><div class="fill" style="width:${st.theory/maxTh*100}%"></div></div>${st.stype!="theory"?`Practical: ${st.practical}/30 <div class="bar"><div class="fill" style="width:${st.practical/30*100}%;background:#7c3aed"></div></div>`:""}Sessional: ${st.sessional}/10 <div class="bar"><div class="fill" style="width:${st.sessional*10}%;background:#f59e0b"></div></div>Attendance: ${st.attendance}/5 <div class="bar"><div class="fill" style="width:${st.attendance*20}%;background:#06b6d4"></div></div>Class Performance: ${st.cp}/5 <div class="bar"><div class="fill" style="width:${st.cp*20}%;background:#ec4899"></div></div><div style="margin-top:10px">${btns}</div></div><br>`; }
-function showData(){ document.getElementById("trashNote").style.display="none"; let q=document.getElementById("search").value.toLowerCase(), fb=document.getElementById("filterBranch").value, fs=document.getElementById("filterSection").value, fsem=document.getElementById("filterSem").value; let html=""; students.forEach((st,i)=>{ let all=(st.name+" "+st.roll+" "+(st.father||"")+" "+st.subject+" "+st.code+" "+st.branch+" "+st.section+" "+st.sem).toLowerCase(); if(all.includes(q)&&(fb==""||st.branch==fb)&&(fs==""||st.section==fs)&&(fsem==""||st.sem==fsem)) html+=studentCard(st,i,false); }); document.getElementById("list").innerHTML=html||"<p style='text-align:center'>No Students Found. Add a Student Above.</p>"; }
+
+function changeType(i){ let t=document.getElementById("stype"+i).value; if(t=="theory"){ document.getElementById("theoryLabel"+i).innerText="Theory / 80"; document.getElementById("theory"+i).placeholder="0-80"; document.getElementById("pracSpan"+i).style.display="none"; document.getElementById("practical"+i).value=""; } else { document.getElementById("theoryLabel"+i).innerText="Theory / 50"; document.getElementById("theory"+i).placeholder="0-50"; document.getElementById("pracSpan"+i).style.display="inline"; } calcAll(); }
+
+function getGrade(perc){ if(perc>=90) return "A+"; if(perc>=80) return "A"; if(perc>=70) return "B+"; if(perc>=60) return "B"; if(perc>=50) return "C"; if(perc>=40) return "D"; return "F"; }
+function getStatus(perc){ if(perc>=40) return {t:"PASS",c:"pass"}; if(perc>=33) return {t:"RISKY - Need Improvement",c:"risky"}; return {t:"FAIL - At Risk",c:"fail"}; }
+
+function calcAll(){
+  let grand=0, weak=[];
+  for(let i=1;i<=5;i++){
+    let th=Number(document.getElementById("theory"+i).value||0), pr=Number(document.getElementById("practical"+i).value||0), se=Number(document.getElementById("sessional"+i).value||0), at=Number(document.getElementById("attendance"+i).value||0), cp=Number(document.getElementById("cp"+i).value||0);
+    let total=th+pr+se+at+cp; document.getElementById("total"+i).innerText=total; grand+=total;
+    let sname=document.getElementById("subject"+i).value||("Subject "+i);
+    if(total>0 && total<40) weak.push(sname+" ("+total+"/100)");
+  }
+  let perc=Math.round(grand/5);
+  document.getElementById("grandTotal").innerText=grand;
+  document.getElementById("percentShow").innerText=perc;
+  let s=getStatus(perc);
+  document.getElementById("predShow").innerHTML=`<span class="badge ${s.c}">${s.t} | Grade: ${getGrade(perc)}</span>`;
+  if(weak.length>0) document.getElementById("weakShow").innerHTML=`<div class="weak">⚠️ Weak Subjects - Low Marks: ${weak.join(", ")} - Need More Focus!</div>`;
+  else if(grand>0) document.getElementById("weakShow").innerHTML=`<div class="good">✅ All Subjects Good - No Weak Subject!</div>`;
+  else document.getElementById("weakShow").innerHTML="";
+  return {grand,perc,weak};
+}
+
+function addStudent(){
+  let n=document.getElementById("name").value, r=document.getElementById("roll").value;
+  if(!n||!r){ alert("Please fill Student Name and Roll No!"); return; }
+  let subs=[];
+  for(let i=1;i<=5;i++){
+    let sname=document.getElementById("subject"+i).value;
+    if(!sname){ alert("Please fill Subject "+i+" Name!"); return; }
+    let th=Number(document.getElementById("theory"+i).value||0), pr=Number(document.getElementById("practical"+i).value||0), se=Number(document.getElementById("sessional"+i).value||0), at=Number(document.getElementById("attendance"+i).value||0), cp=Number(document.getElementById("cp"+i).value||0);
+    subs.push({name:sname,code:document.getElementById("code"+i).value,stype:document.getElementById("stype"+i).value,theory:th,practical:pr,sessional:se,attendance:at,cp:cp,total:th+pr+se+at+cp});
+  }
+  let res=calcAll();
+  let data={name:n,roll:r,father:document.getElementById("father").value,email:document.getElementById("email").value,contact:document.getElementById("contact").value,branch:document.getElementById("branch").value,section:document.getElementById("section").value,sem:document.getElementById("semester").value,year:document.getElementById("year").value,subjects:subs,grand:res.grand,perc:res.perc};
+  if(editIndex==-1) students.push(data); else { students[editIndex]=data; editIndex=-1; }
+  localStorage.setItem("uiet_students",JSON.stringify(students));
+  document.getElementById("name").value=""; document.getElementById("roll").value=""; document.getElementById("father").value=""; document.getElementById("email").value=""; document.getElementById("contact").value="";
+  for(let i=1;i<=5;i++){ ["subject","code","theory","practical","sessional","attendance","cp"].forEach(f=>document.getElementById(f+i).value=""); document.getElementById("stype"+i).value="theory"; changeType(i); }
+  calcAll(); showData(); alert("Saved Successfully! Total: "+res.grand+" / 500");
+}
+
+function studentCard(st,i,isTrash){
+  let s=getStatus(st.perc), g=getGrade(st.perc);
+  let weak=st.subjects.filter(x=>x.total<40).map(x=>x.name+" ("+x.total+"/100)").join(", ");
+  let subsHTML="";
+  st.subjects.forEach(sub=>{
+    let maxTh=sub.stype=="theory"?80:50;
+    let color=sub.total>=40?"#16a34a":sub.total>=33?"#f59e0b":"#dc2626";
+    subsHTML+=`<div style="border:1px solid #ddd;padding:8px;border-radius:8px;margin:4px 0"><b>${sub.name} (${sub.code})</b> - ${sub.stype=="theory"?"Theory Only":"Theory + Practical"} - <b style="color:${color}">${sub.total} / 100</b><br>Theory: ${sub.theory}/${maxTh} <div class="bar"><div class="fill" style="width:${sub.theory/maxTh*100}%"></div></div>${sub.stype!="theory"?`Practical: ${sub.practical}/30 <div class="bar"><div class="fill" style="width:${sub.practical/30*100}%;background:#7c3aed"></div></div>`:""}Sessional: ${sub.sessional}/10 | Attendance: ${sub.attendance}/5 | Class Perf.: ${sub.cp}/5</div>`;
+  });
+  let btns = isTrash ? `<button class="restore" onclick="restoreStudent(${i})">Restore</button><button class="delete" onclick="permanentDelete(${i})">Delete Forever</button>` : `<button class="view" onclick="editStudent(${i})">Edit / Rename</button><button class="delete" onclick="deleteStudent(${i})">Delete</button>`;
+  return `<div class="card"><b style="font-size:18px">${st.name}</b> | Roll: ${st.roll} | ${st.branch} | ${st.section} | ${st.sem} | ${st.year}<br><span style="font-size:12px;color:#555">Father: ${st.father||"-"} | Email: ${st.email||"-"} | Contact: ${st.contact||"-"}</span><br><br><b>Grand Total: ${st.grand} / 500</b> | Percentage: <b>${st.perc}%</b> | Grade: <b>${g}</b> | <span class="badge ${s.c}">${s.t}</span><br><br>${weak?`<div class="weak">⚠️ Weak Subjects: ${weak} - Need More Focus!</div>`:`<div class="good">✅ All Subjects Good!</div>`}<br><b>Performance Chart - 5 Subjects:</b>${subsHTML}<div style="margin-top:10px">${btns}</div></div><br>`;
+}
+
+function showData(){ document.getElementById("trashNote").style.display="none"; let q=document.getElementById("search").value.toLowerCase(), fb=document.getElementById("filterBranch").value, fs=document.getElementById("filterSection").value, fsem=document.getElementById("filterSem").value; let html=""; students.forEach((st,i)=>{ let all=(st.name+" "+st.roll+" "+(st.father||"")+" "+st.subjects.map(s=>s.name+" "+s.code).join(" ")+" "+st.branch+" "+st.section+" "+st.sem).toLowerCase(); if(all.includes(q)&&(fb==""||st.branch==fb)&&(fs==""||st.section==fs)&&(fsem==""||st.sem==fsem)) html+=studentCard(st,i,false); }); document.getElementById("list").innerHTML=html||"<p style='text-align:center'>No Students Found. Add a Student Above.</p>"; }
 function deleteStudent(i){ if(confirm("Delete? You can Restore later.")){ trash.push(students[i]); students.splice(i,1); localStorage.setItem("uiet_students",JSON.stringify(students)); localStorage.setItem("uiet_trash",JSON.stringify(trash)); showData(); } }
 function showTrash(){ document.getElementById("trashNote").style.display="block"; let html=""; trash.forEach((st,i)=>html+=studentCard(st,i,true)); document.getElementById("list").innerHTML=html||"<p style='text-align:center'>Trash is Empty</p>"; }
 function restoreStudent(i){ students.push(trash[i]); trash.splice(i,1); localStorage.setItem("uiet_students",JSON.stringify(students)); localStorage.setItem("uiet_trash",JSON.stringify(trash)); showTrash(); alert("Restored!"); }
 function permanentDelete(i){ if(confirm("Delete Forever?")){ trash.splice(i,1); localStorage.setItem("uiet_trash",JSON.stringify(trash)); showTrash(); } }
-function editStudent(i){ let st=students[i]; document.getElementById("name").value=st.name; document.getElementById("roll").value=st.roll; document.getElementById("father").value=st.father||""; document.getElementById("email").value=st.email||""; document.getElementById("contact").value=st.contact||""; document.getElementById("branch").value=st.branch; document.getElementById("section").value=st.section; document.getElementById("semester").value=st.sem; document.getElementById("year").value=st.year; document.getElementById("subject").value=st.subject; document.getElementById("code").value=st.code; document.getElementById("stype").value=st.stype; document.getElementById("theory").value=st.theory; document.getElementById("practical").value=st.practical; document.getElementById("sessional").value=st.sessional; document.getElementById("attendance").value=st.attendance; document.getElementById("cp").value=st.cp; editIndex=i; changeType(); calcTotal(); window.scrollTo(0,0); alert("Now Edit / Rename and press Save, it will Update!"); }
+function editStudent(i){ let st=students[i]; document.getElementById("name").value=st.name; document.getElementById("roll").value=st.roll; document.getElementById("father").value=st.father||""; document.getElementById("email").value=st.email||""; document.getElementById("contact").value=st.contact||""; document.getElementById("branch").value=st.branch; document.getElementById("section").value=st.section; document.getElementById("semester").value=st.sem; document.getElementById("year").value=st.year; st.subjects.forEach((sub,idx)=>{ let j=idx+1; document.getElementById("subject"+j).value=sub.name; document.getElementById("code"+j).value=sub.code; document.getElementById("stype"+j).value=sub.stype; document.getElementById("theory"+j).value=sub.theory; document.getElementById("practical"+j).value=sub.practical; document.getElementById("sessional"+j).value=sub.sessional; document.getElementById("attendance"+j).value=sub.attendance; document.getElementById("cp"+j).value=sub.cp; changeType(j); }); editIndex=i; calcAll(); window.scrollTo(0,0); alert("Now Edit / Rename and press Save, it will Update!"); }
 showData();
 </script>
 </body>
