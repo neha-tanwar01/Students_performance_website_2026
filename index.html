@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Students Performance Website</title>
+<style>
+body{font-family:Arial;background:#f0f4ff;margin:0;padding:20px}
+h1{text-align:center;color:#4a00e0}
+.box{background:white;max-width:800px;margin:auto;padding:20px;border-radius:15px;box-shadow:0 0 15px #ccc}
+input,select{padding:10px;margin:5px;width:22%;border:1px solid #ccc;border-radius:8px}
+button{padding:10px 18px;background:#4a00e0;color:white;border:none;border-radius:8px;cursor:pointer}
+button:hover{background:#6a1bff}
+table{width:100%;margin-top:20px;border-collapse:collapse}
+th,td{border:1px solid #ddd;padding:10px;text-align:center}
+th{background:#4a00e0;color:white}
+#search{width:95%;margin-top:15px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🎓 Students Performance Website</h1>
+<p style="text-align:center">A website to track and show students performance, marks and progress.</p>
+
+<input type="text" id="name" placeholder="Student Name">
+<input type="text" id="roll" placeholder="Roll No">
+<input type="number" id="marks" placeholder="Marks / 100">
+<select id="subject">
+<option>Maths</option>
+<option>Science</option>
+<option>English</option>
+<option>Hindi</option>
+<option>Computer</option>
+</select>
+<button onclick="addStudent()">Add Student</button>
+
+<input type="text" id="search" placeholder="🔍 Search student by name..." onkeyup="searchStudent()">
+
+<table>
+<tr><th>Name</th><th>Roll No</th><th>Subject</th><th>Marks</th><th>Grade</th></tr>
+<tbody id="list"></tbody>
+</table>
+<p id="total" style="text-align:center;font-weight:bold"></p>
+</div>
+
+<script>
+let students=[];
+function getGrade(m){
+if(m>=90) return "A+";
+if(m>=80) return "A";
+if(m>=70) return "B";
+if(m>=60) return "C";
+if(m>=40) return "D";
+return "Fail";
+}
+function addStudent(){
+let n=document.getElementById("name").value;
+let r=document.getElementById("roll").value;
+let m=document.getElementById("marks").value;
+let s=document.getElementById("subject").value;
+if(n==""||r==""||m==""){alert("Please fill all fields");return;}
+students.push({name:n,roll:r,marks:m,subject:s});
+show();
+document.getElementById("name").value="";
+document.getElementById("roll").value="";
+document.getElementById("marks").value="";
+}
+function show(){
+let html="";
+students.forEach(st=>{
+html+=`<tr><td>${st.name}</td><td>${st.roll}</td><td>${st.subject}</td><td>${st.marks}</td><td>${getGrade(st.marks)}</td></tr>`;
+});
+document.getElementById("list").innerHTML=html;
+document.getElementById("total").innerText="Total Students: "+students.length;
+}
+function searchStudent(){
+let q=document.getElementById("search").value.toLowerCase();
+let rows=document.getElementById("list").getElementsByTagName("tr");
+for(let row of rows){
+row.style.display=row.innerText.toLowerCase().includes(q)?"":"none";
+}
+}
+</script>
+</body>
+</html>
