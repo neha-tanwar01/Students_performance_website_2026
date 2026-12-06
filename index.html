@@ -24,7 +24,7 @@ label{font-size:13px;color:#333;font-weight:bold}
 
 <div class="box" id="loginBox">
 <h1>🎓 Students Performance Website</h1>
-<p>Login karke andar jao</p>
+<p>Login to Continue</p>
 <input id="user" placeholder="Username">
 <input id="pass" type="password" placeholder="Password">
 <button onclick="login()">Login</button>
@@ -33,7 +33,7 @@ label{font-size:13px;color:#333;font-weight:bold}
 
 <div class="box" id="main">
 <h1>🎓 Students Performance Website</h1>
-<p style="text-align:center">Har Semester ke Subject, Code aur Marks track karo</p>
+<p style="text-align:center">Track Subject, Code and Marks for Every Semester</p>
 
 <label>Student Name</label><br>
 <input id="name" placeholder="Student Name">
@@ -43,95 +43,4 @@ label{font-size:13px;color:#333;font-weight:bold}
 <label>Semester / Year</label><br>
 <select id="semester">
 <option>Year 1 - Semester 1 (Jan - June)</option>
-<option>Year 1 - Semester 2 (July - Dec)</option>
-<option>Year 2 - Semester 3 (Jan - June)</option>
-<option>Year 2 - Semester 4 (July - Dec)</option>
-<option>Year 3 - Semester 5 (Jan - June)</option>
-<option>Year 3 - Semester 6 (July - Dec)</option>
-</select>
-<select id="year">
-<option>2026</option><option>2027</option><option>2028</option>
-</select><br>
-
-<label>Subject Details - Khud se likho</label><br>
-<input id="subject" placeholder="Subject Name - jaise Maths, DBMS">
-<input id="code" placeholder="Subject Code - jaise CS-101">
-<br>
-<button onclick="addStudent()">Add / Update Student</button>
-<button onclick="logout()" style="background:#666">Logout</button>
-
-<br><br>
-<input id="search" placeholder="🔍 Search - Name, Subject, Code ya Semester se..." style="width:95%" onkeyup="showData()">
-<select id="filterSem" onchange="showData()" style="width:95%">
-<option value="">Sabhi Semester dikhao</option>
-<option>Year 1 - Semester 1 (Jan - June)</option>
-<option>Year 1 - Semester 2 (July - Dec)</option>
-<option>Year 2 - Semester 3 (Jan - June)</option>
-<option>Year 2 - Semester 4 (July - Dec)</option>
-<option>Year 3 - Semester 5 (Jan - June)</option>
-<option>Year 3 - Semester 6 (July - Dec)</option>
-</select>
-
-<table>
-<tr><th>Name</th><th>Roll</th><th>Semester</th><th>Subject</th><th>Code</th><th>Marks</th><th>Grade</th><th>Action</th></tr>
-<tbody id="list"></tbody>
-</table>
-</div>
-
-<script>
-let students = JSON.parse(localStorage.getItem("students")||"[]");
-let editIndex = -1;
-function login(){
-  if(document.getElementById("user").value=="neha" && document.getElementById("pass").value=="1234"){
-    document.getElementById("loginBox").style.display="none";
-    document.getElementById("main").style.display="block";
-    showData();
-  } else { alert("Galat Username ya Password!"); }
-}
-function logout(){ location.reload(); }
-function getGrade(m){
-  if(m>=90) return "A+"; if(m>=80) return "A"; if(m>=70) return "B"; if(m>=60) return "C"; if(m>=50) return "D"; return "F";
-}
-function addStudent(){
-  let n=document.getElementById("name").value;
-  let r=document.getElementById("roll").value;
-  let m=document.getElementById("marks").value;
-  let s=document.getElementById("subject").value;
-  let c=document.getElementById("code").value;
-  let sem=document.getElementById("semester").value;
-  let yr=document.getElementById("year").value;
-  if(!n||!r||!m||!s||!c){ alert("Sab kuch bharo - Subject Name aur Code bhi!"); return; }
-  let data={name:n,roll:r,marks:m,subject:s,code:c,sem:sem,year:yr};
-  if(editIndex==-1){ students.push(data); } else { students[editIndex]=data; editIndex=-1; }
-  localStorage.setItem("students",JSON.stringify(students));
-  document.getElementById("name").value=""; document.getElementById("roll").value=""; document.getElementById("marks").value=""; document.getElementById("subject").value=""; document.getElementById("code").value="";
-  showData();
-}
-function showData(){
-  let q=document.getElementById("search").value.toLowerCase();
-  let f=document.getElementById("filterSem").value;
-  let html="";
-  students.forEach((st,i)=>{
-    let all=(st.name+" "+st.subject+" "+st.code+" "+st.sem).toLowerCase();
-    if(all.includes(q) && (f=="" || st.sem==f)){
-      html+=`<tr><td>${st.name}</td><td>${st.roll}</td><td>${st.sem}<br>${st.year}</td><td>${st.subject}</td><td>${st.code}</td><td>${st.marks}</td><td>${getGrade(st.marks)}</td><td><button class="edit" onclick="editStudent(${i})">Update</button><br><button class="delete" onclick="deleteStudent(${i})">Delete</button></td></tr>`;
-    }
-  });
-  document.getElementById("list").innerHTML=html;
-}
-function deleteStudent(i){ if(confirm("Delete karna hai?")){ students.splice(i,1); localStorage.setItem("students",JSON.stringify(students)); showData(); } }
-function editStudent(i){
-  let st=students[i];
-  document.getElementById("name").value=st.name;
-  document.getElementById("roll").value=st.roll;
-  document.getElementById("marks").value=st.marks;
-  document.getElementById("subject").value=st.subject;
-  document.getElementById("code").value=st.code;
-  document.getElementById("semester").value=st.sem;
-  document.getElementById("year").value=st.year;
-  editIndex=i; alert("Ab upar Subject Name / Code change karke Add dabao, update ho jayega!");
-}
-showData();
-</script>
-</body>
-</html>
+<option>
