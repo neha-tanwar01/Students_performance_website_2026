@@ -1,0 +1,18 @@
+name: UIET DevOps CI/CD Pipeline
+on:
+  push:
+    branches: [ "main" ]
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Files
+        run: |
+          test -f index.html && echo "Build Passed!"
+          grep -q "DevOps" index.html && echo "DevOps Found!"
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./
